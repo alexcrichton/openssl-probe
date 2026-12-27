@@ -80,9 +80,9 @@ pub fn probe() -> ProbeResult {
     }
 
     for certs_dir in candidate_cert_dirs() {
-        let cert_dir = PathBuf::from(certs_dir);
-        if cert_dir.exists() {
-            result.cert_dir.push(cert_dir);
+        // SSL_CERT_DIR may already name a system directory.
+        if !result.cert_dir.iter().any(|path| path == certs_dir) {
+            result.cert_dir.push(certs_dir.to_path_buf());
         }
     }
 
